@@ -2,6 +2,20 @@
 
 This tool pulls data on grid carbon intensity from https://carbon-intensity.github.io/api-definitions/#carbon-intensity-api-v2-0-0 and translates the intensity `index` into a value used to determine the charge (or discharge) of a battery to (or from) the grid.
 
+The mapping of `index` to a charge rate is as follows;
+
+```go
+conversionMap := map[string]float64{
+		"very low":  +1.0,
+		"low":       +0.5,
+		"moderate":  +0.0,
+		"high":      -0.5,
+		"very high": -1.0,
+	}
+```
+
+Justification for this mapping is provided in `the_problem.md`
+
 # Build and Run
 
 ## Docker
