@@ -14,7 +14,7 @@ var (
 	maxChargeRate = 1.0
 	minChargeRate = -1.0
 
-	// TODO: ErrChargeRateInvalid should be defined where the Battery interface is defined.
+	// TODO: ErrChargeRateInvalid should be defined where the Battery interface is defined, probably as an interface method to get/set.
 	ErrChargeRateInvalid = errors.New("charge rate is invalid")
 )
 

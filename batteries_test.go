@@ -18,7 +18,7 @@ var (
 	}
 )
 
-func TestEneloop_SetCharging1(t *testing.T) {
+func TestEneloop_SetCharging(t *testing.T) {
 	for _, tt := range batteryTests {
 		t.Run(tt.name, func(t *testing.T) {
 			b := &Eneloop{}
