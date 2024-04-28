@@ -28,13 +28,21 @@ Energizer and Eneloop here because I have little familiarity with industrial bat
 // Eneloop defines Battery functionality for Eneloop brand batteries.
 type Eneloop struct {
 	chargeRate float64
-
+	messages   chan string
 	Battery
+}
+
+func NewEneloop() *Eneloop {
+	return &Eneloop{
+		chargeRate: 0.0,
+		messages:   make(chan string),
+	}
 }
 
 func (b *Eneloop) SetCharging(rate float64) error {
 	if ok, err := isValidChargeRate(rate); ok && err == nil {
 		b.chargeRate = rate
+		b.messages <- fmt.Sprintf("charging rate set to %.1f", rate)
 	} else {
 		return err
 	}
@@ -44,13 +52,23 @@ func (b *Eneloop) SetCharging(rate float64) error {
 // Energizer defines Battery functionality for Energizer brand batteries.
 type Energizer struct {
 	chargeRate float64
-
+	messages   chan string
 	Battery
+}
+
+func NewEnergizer() *Energizer {
+	return &Energizer{
+		chargeRate: 0.0,
+		messages:   make(chan string),
+	}
 }
 
 func (b *Energizer) SetCharging(rate float64) error {
 	if ok, err := isValidChargeRate(rate); ok && err == nil {
 		b.chargeRate = rate
+		// We can normalise this string using the Battery interface, since we want messages to remain
+		// consistent across battery types.
+		b.messages <- fmt.Sprintf("charging rate set to %.1f", rate)
 	} else {
 		return err
 	}
