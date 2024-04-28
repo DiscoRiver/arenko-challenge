@@ -1,7 +1,7 @@
 ## Requirements Outline
 - Control for two batteries, `battery-a` & `battery-b`
   - When carbon intensity of the grid is `low`, charge battery with the low carbon energy
-  - When carbon intensity of the gris is `high`, discharge energy into the grid to offset high carbon energy
+  - When carbon intensity of the grid is `high`, discharge energy into the grid to offset high carbon energy
 
 - The batteries should adhere to this interface;
 ```go
