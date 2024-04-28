@@ -21,7 +21,11 @@ var (
 func TestEneloop_SetCharging(t *testing.T) {
 	for _, tt := range batteryTests {
 		t.Run(tt.name, func(t *testing.T) {
-			b := &Eneloop{}
+			b := NewEneloop()
+
+			// Receive message but do nothing with them here.
+			messagesBlackHole(b.messages)
+
 			if err := b.SetCharging(tt.rate); (err != nil) != tt.wantErr {
 				t.Errorf("SetCharging() error = %v, wantErr %v", err, tt.wantErr)
 			}
@@ -32,10 +36,25 @@ func TestEneloop_SetCharging(t *testing.T) {
 func TestEnergizer_SetCharging(t *testing.T) {
 	for _, tt := range batteryTests {
 		t.Run(tt.name, func(t *testing.T) {
-			b := &Energizer{}
+			b := NewEnergizer()
+
+			// Receive message but do nothing with them here.
+			messagesBlackHole(b.messages)
+
 			if err := b.SetCharging(tt.rate); (err != nil) != tt.wantErr {
 				t.Errorf("SetCharging() error = %v, wantErr %v", err, tt.wantErr)
 			}
 		})
 	}
+}
+
+func messagesBlackHole(c chan string) {
+	// Receive message but do nothing with them here.
+	go func() {
+		for {
+			select {
+			case <-c:
+			}
+		}
+	}()
 }
