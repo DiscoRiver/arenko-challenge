@@ -1,1 +1,35 @@
-.idea
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/bin/
+
+# Test binary, built with `go test -c`
+*.test
+__debug_bin
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+
+# Log files.
+*.log
+
+vendor/
+
+*.env*
+!.env.example
+!.env.private
+
+.task
+.coverage/
+/internal/domain/model/build.yml
+/requirements.txt
+/.github/actions
+
+.idea/*
+
+# Local certificates.
+/docker/certs
+/rsa

@@ -1,4 +1,4 @@
-package main
+package carbonintensity
 
 import (
 	"encoding/json"
