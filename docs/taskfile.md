@@ -7,6 +7,7 @@ task: Available tasks for this project:
 * all: 	Generate the code, run all checks.
     It will clean up docker-compose.
 
+* build: 		Build the application.
 * docs: 		Generate documentation for this file.
 * format:imports: 	Format golang imports.
 * generate: 		Generate everything.

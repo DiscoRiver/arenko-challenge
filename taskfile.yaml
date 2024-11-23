@@ -120,6 +120,21 @@ tasks:
       - task: generate:mocks:infra
       - task: format:imports
 
+  generate:copyright:
+    desc: Add Copyright header to sources files in internal and cmd folders
+    cmds:
+      - docker run
+        --rm
+        --read-only
+        --network none
+        --volume {{.ROOT_DIR | default .PWD}}:/src
+        --workdir /src
+        ghcr.io/google/addlicense:{{.ADDLICENSE_VER}}
+        -ignore "**/*.sql"
+        -ignore "**/*.html"
+        -f "./copyright.txt"
+        ./internal ./cmd
+
   build:
     desc: Build the application.
     env:
