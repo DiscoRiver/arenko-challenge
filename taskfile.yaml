@@ -120,10 +120,17 @@ tasks:
       - task: generate:mocks:infra
       - task: format:imports
 
+  build:
+    desc: Build the application.
+    env:
+      CGO_ENABLED: "0"
+    cmds:
+      - task: build:arenko-challenge
+
   build:arenko-challenge:
     internal: true
     vars:
-      TARGET_SERVER_PATH: '{{default "./bin/server" .TARGET_SERVER_PATH}}'
+      TARGET_SERVER_PATH: '{{default "./bin/arenko-challenge" .TARGET_SERVER_PATH}}'
     cmds:
       - go build
         -ldflags="-X 'main.Environment={{default "production" .ENVIRONMENT}}'"

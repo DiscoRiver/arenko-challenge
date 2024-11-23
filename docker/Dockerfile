@@ -1,12 +1,21 @@
-FROM golang:latest
+ARG GO_VERSION="1.23.3"
 
-ENV APP_HOME /app
+FROM golang:$GO_VERSION-alpine AS builder
 
-WORKDIR "$APP_HOME"
-COPY . $APP_HOME
+WORKDIR /app
 
-RUN go mod download
-RUN go mod verify
-RUN go build -o arenko-challenge
+RUN apk update && apk add --no-cache git bash
+
+ARG TASK_VERSION="v3.38.0"
+RUN go install github.com/go-task/task/v3/cmd/task@$TASK_VERSION
+
+COPY . .
+RUN task build \
+    TARGET_SERVER_PATH=/build/arenko-challenge
+
+FROM ubuntu:22.04
+
+RUN apt update && apt install ca-certificates -y && apt clean
+COPY --from=builder /build/arenko-challenge /arenko-challenge
 
 ENV PATH="${PATH}:$AP_HOME"
