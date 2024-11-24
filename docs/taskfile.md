@@ -8,6 +8,7 @@ task: Available tasks for this project:
     It will clean up docker-compose.
 
 * build: 		Build the application.
+* check:pre-commit: 	Run pre-commit checks for all files.
 * docs: 		Generate documentation for this file.
 * format:imports: 	Format golang imports.
 * generate: 		Generate everything.

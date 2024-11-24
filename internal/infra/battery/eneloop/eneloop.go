@@ -54,7 +54,7 @@ func (b *Eneloop) Charge(duration time.Duration) {
 		b.SoC = newSoC
 	}
 
-	b.Logger.Printf("[%s] Charging: New SoC = %d%%\n", b.Name, b.SoC)
+	b.Logger.Printf("[%s] Charging: New SoC = %d%%", b.Name, b.SoC)
 }
 
 // Discharge decreases the battery's SoC based on the discharge rate.
@@ -71,7 +71,7 @@ func (b *Eneloop) Discharge(duration time.Duration) {
 		b.SoC = newSoC
 	}
 
-	b.Logger.Printf("[%s] Discharging: New SoC = %d%%\n", b.Name, b.SoC)
+	b.Logger.Printf("[%s] Discharging: New SoC = %d%%", b.Name, b.SoC)
 }
 
 func (b *Eneloop) SetCharging(rate float64) error {

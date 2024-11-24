@@ -47,7 +47,7 @@ tasks:
   vendor:
     desc: |
       Tidy the vendor dependencies.
-      
+
           Run `source ./scripts/private.bash` to make Go work with private
           repositories outside Taskfile.
     cmds:
@@ -83,6 +83,11 @@ tasks:
         -t prepare-commit-msg
         -t post-merge
         -t post-checkout
+
+  check:pre-commit:
+    desc: Run pre-commit checks for all files.
+    cmds:
+      - pre-commit run --all-files
 
   docs:
     desc: Generate documentation for this file.
@@ -227,4 +232,3 @@ tasks:
       - go tool cover -func "{{.COVER_PROFILE}}" | grep --color=never "total:"
     sources:
       - ./**/*.go
-

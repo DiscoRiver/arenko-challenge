@@ -70,10 +70,10 @@ func main() {
 				continue
 			}
 
-			logger.Info().Msgf("Carbon Intensity: %s\n", intensity)
+			logger.Info().Msgf("Carbon Intensity: %s", intensity)
 
 			// The requirements only account for "low" and "high" thresholds, so I haven't included others.
-			if intensity == "low" { // Example threshold for "low" intensity
+			if intensity == "low" {
 				batteryA.Charge(30 * time.Minute)
 				batteryB.Charge(30 * time.Minute)
 			} else if intensity == "high" {
