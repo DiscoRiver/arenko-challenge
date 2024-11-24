@@ -163,6 +163,15 @@ tasks:
     cmds:
       - bash -c "sh scripts/run.sh"
 
+  purge:
+    desc: Down all dependencies in docker.
+    cmds:
+      - docker compose -p arenko-challenge -f docker/compose.yml down --remove-orphans
+
+  down:
+    desc: An alias to `task purge`.
+    deps: [purge]
+
   generate:mocks:infra:
     internal: true
     env:

@@ -10,6 +10,7 @@ task: Available tasks for this project:
 * build: 		Build the application.
 * check:pre-commit: 	Run pre-commit checks for all files.
 * docs: 		Generate documentation for this file.
+* down: 		An alias to `task purge`.
 * format:imports: 	Format golang imports.
 * generate: 		Generate everything.
 * generate:copyright: 	Add Copyright header to sources files in internal and cmd folders
@@ -22,6 +23,7 @@ to narrow down reports to only those that could affect the application.
 * prepare: 		Prepare for the first use.
 * prepare:env: 		Create .env from .env.example
 * prepare:pre-commit: 	Preapre pre-commit git hooks.
+* purge: 		Down all dependencies in docker.
 * run: 			Run the application in Docker.
 * test: 		Run all application tests.
 * vendor: 		Tidy the vendor dependencies.

@@ -1,2 +1,2 @@
 #!/bin/sh
-docker-compose -f ../docker/compose.yml up
+docker compose -p arenko-challenge -f ../docker/compose.yml up
