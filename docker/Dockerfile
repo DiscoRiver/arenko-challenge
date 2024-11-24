@@ -18,4 +18,4 @@ FROM ubuntu:22.04
 RUN apt update && apt install ca-certificates -y && apt clean
 COPY --from=builder /build/arenko-challenge /arenko-challenge
 
-ENV PATH="${PATH}:$AP_HOME"
+CMD [ "/arenko-challenge" ]

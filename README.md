@@ -8,6 +8,6 @@ Run `task prepare` for first setup.
 
 # Build and Run
 
-Run `task run` to run the service in Docker.
+Run `task run` to run the service in Docker, and write logs to stdout.
 
 

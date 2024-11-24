@@ -153,11 +153,16 @@ tasks:
         ./cmd/arenko-challenge/*.go
 
   run:
-    desc: Build and run the application.
+    desc: Run the application in Docker.
     cmds:
-      - task: "build:arenko-challenge"
-        vars:
-          ENVIRONMENT: "development"
+      - bash -c "sh scripts/run.sh"
+
+  start:
+    desc: Start the application and dependencies in Docker.
+    cmds:
+      - defer: { task: stop }
+        silent: true
+      - task: run
 
   generate:mocks:infra:
     internal: true
