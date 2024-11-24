@@ -127,6 +127,7 @@ tasks:
         --rm
         --read-only
         --network none
+        --platform linux/amd64
         --volume {{.ROOT_DIR | default .PWD}}:/src
         --workdir /src
         ghcr.io/google/addlicense:{{.ADDLICENSE_VER}}
@@ -156,13 +157,6 @@ tasks:
     desc: Run the application in Docker.
     cmds:
       - bash -c "sh scripts/run.sh"
-
-  start:
-    desc: Start the application and dependencies in Docker.
-    cmds:
-      - defer: { task: stop }
-        silent: true
-      - task: run
 
   generate:mocks:infra:
     internal: true

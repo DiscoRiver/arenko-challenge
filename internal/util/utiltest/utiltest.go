@@ -1,10 +1,14 @@
+// Copyright © 2024-present DiscoRiver. All Rights Reserved.
+
 package utiltest
 
 import (
-	"github.com/discoriver/arenko-challenge/util/appvalidator"
+	"testing"
+
 	"github.com/go-playground/validator/v10"
 	"github.com/stretchr/testify/require"
-	"testing"
+
+	"github.com/discoriver/arenko-challenge/internal/util/appvalidator"
 )
 
 // RequireValidate is a test helper for creating *validator.Validate.

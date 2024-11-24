@@ -1,10 +1,14 @@
+// Copyright © 2024-present DiscoRiver. All Rights Reserved.
+
 package config_test
 
 import (
-	"github.com/discoriver/arenko-challenge/util/config"
-	"github.com/stretchr/testify/assert"
 	"testing"
 	"time"
+
+	"github.com/stretchr/testify/assert"
+
+	"github.com/discoriver/arenko-challenge/internal/util/config"
 )
 
 // nolint: paralleltest // Cannot be run in parallel, because of environment variables.

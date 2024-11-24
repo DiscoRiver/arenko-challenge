@@ -1,12 +1,15 @@
+// Copyright © 2024-present DiscoRiver. All Rights Reserved.
+
 package utiltest
 
 import (
+	"testing"
+
 	"github.com/caarlos0/env/v6"
-	"github.com/discoriver/arenko-challenge/util/config"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 
-	"testing"
+	"github.com/discoriver/arenko-challenge/internal/util/config"
 )
 
 // GetTestConfig returns default and valid config.

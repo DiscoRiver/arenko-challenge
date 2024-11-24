@@ -1,0 +1,10 @@
+services:
+  arenko-challenge:
+    image: golang:1.23.3
+    command: go run ./cmd/arenko-challenge
+    restart: "no"
+    env_file:
+      - ../.env
+    volumes:
+      - ../:/src/:ro
+    working_dir: /src

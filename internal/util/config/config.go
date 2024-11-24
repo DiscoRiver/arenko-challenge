@@ -1,12 +1,16 @@
+// Copyright © 2024-present DiscoRiver. All Rights Reserved.
+
 package config
 
 import (
 	"fmt"
-	"github.com/caarlos0/env/v6"
 	"time"
+
+	"github.com/caarlos0/env/v6"
 )
 
 type Config struct {
+	// nolint: lll
 	CarbonIntensityInterval time.Duration `env:"CARBON_INTENSITY_INTERVAL" envDefault:"30m" description:"Interval between carbon intensity polling"`
 }
 

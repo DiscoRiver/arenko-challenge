@@ -39,7 +39,7 @@ linters-settings:
       - name: file-header
         arguments:
           [
-            "Copyright © 2022-present DiscoRiver. All Rights Reserved.",
+            "Copyright © 2024-present DiscoRiver. All Rights Reserved.",
           ]
       - name: blank-imports
       - name: context-as-argument

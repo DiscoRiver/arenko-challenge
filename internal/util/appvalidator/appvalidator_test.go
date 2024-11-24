@@ -1,11 +1,15 @@
+// Copyright © 2024-present DiscoRiver. All Rights Reserved.
+
 package appvalidator_test
 
 import (
-	"github.com/discoriver/arenko-challenge/util/appvalidator"
-	"github.com/discoriver/arenko-challenge/util/utiltest"
+	"testing"
+
 	"github.com/rs/zerolog"
 	"github.com/stretchr/testify/assert"
-	"testing"
+
+	"github.com/discoriver/arenko-challenge/internal/util/appvalidator"
+	"github.com/discoriver/arenko-challenge/internal/util/utiltest"
 )
 
 func TestNewValidate(t *testing.T) {

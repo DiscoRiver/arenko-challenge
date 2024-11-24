@@ -11,6 +11,7 @@ task: Available tasks for this project:
 * docs: 		Generate documentation for this file.
 * format:imports: 	Format golang imports.
 * generate: 		Generate everything.
+* generate:copyright: 	Add Copyright header to sources files in internal and cmd folders
 * generate:mocks: 	Generate mocks by mockery.
 * govulncheck: 		Run govulncheck. It reports known vulnerabilities that affect Go code.
 It uses static analysis of source code or a binary's symbol table
@@ -20,7 +21,7 @@ to narrow down reports to only those that could affect the application.
 * prepare: 		Prepare for the first use.
 * prepare:env: 		Create .env from .env.example
 * prepare:pre-commit: 	Preapre pre-commit git hooks.
-* run: 			Build and run the application.
+* run: 			Run the application in Docker.
 * test: 		Run all application tests.
 * vendor: 		Tidy the vendor dependencies.
 

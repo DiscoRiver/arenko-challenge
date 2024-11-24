@@ -1,2 +1,2 @@
 #!/bin/sh
-docker run $(docker build -q -f ./docker/Dockerfile .)
+docker-compose -f ./docker/compose.yml up
